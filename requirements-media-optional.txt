@@ -1,0 +1,4 @@
+# Optional native media dependencies. The current livestream view does not use these imports.
+# Install only if you add camera/audio capture functionality.
+opencv-python-headless==4.10.0.84
+PyAudio==0.2.14

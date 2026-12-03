@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Django: migrate database", "type": "shell", "command": "python manage.py migrate", "problemMatcher": []},
+    {"label": "Django: run server", "type": "shell", "command": "python manage.py runserver", "isBackground": true, "problemMatcher": []}
+  ]
+}
