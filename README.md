@@ -1,40 +1,70 @@
-# Online Learning Platform (Django)
+# Online Learning Platform
 
-A Python/Django online learning platform with student accounts, course enrolment, recorded lectures, live-class/chat components, feedback and optional Razorpay checkout. This repository contains the internship project source and local setup instructions.
+A Django-based online learning platform built as part of a **Web Development Internship at Smart Nuts and Bolts (SNB)**. The project brings together student account management, course discovery and enrolment, recorded learning content, live-class/chat components, and feedback functionality in one web application.
 
-## Project features
+> **Internship:** Web Development Intern — Smart Nuts and Bolts (SNB)  
+> **Period:** June 2023 – July 2023  
+> **Work arrangement:** Remote · Tirupati, Andhra Pradesh
 
-- Student account registration, login and authentication.
-- Course listings and enrolment workflows.
-- Recorded lecture access.
-- Live-class and chat components.
-- Student feedback.
-- Optional Razorpay checkout (requires test credentials).
+## Project overview
 
-## Technology and local configuration
+The application is designed to support an online learning workflow. Students can create accounts, browse available courses, enrol in courses and access learning-related features. The repository includes the Django application source and instructions for running the project locally on Windows using Visual Studio Code.
 
-- **Backend:** Python 3.15.x and Django 6.1.3.
-- **Local database:** SQLite by default.
-- **Optional database:** MySQL through XAMPP; see [XAMPP_MYSQL_SETUP.md](XAMPP_MYSQL_SETUP.md).
-- **Realtime components:** Django Channels; the in-memory channel layer is the local default. Configure Redis for a suitable multi-process deployment.
-- **Payments:** Razorpay integration remains disabled until test credentials are configured in `.env`.
+This repository is an internship project and learning implementation. Its local development setup should not be treated as evidence of a production-hosted service.
 
-## Run locally in VS Code on Windows (no Docker required)
+## Key features
 
-See **[README_VSCODE.md](README_VSCODE.md)** for prerequisites, setup, manual installation, runtime checks and production notes.
+- **Student accounts:** registration, login and authentication.
+- **Course management workflow:** course listings and student enrolment.
+- **Learning content:** access to recorded lectures.
+- **Live interaction components:** live-class and chat functionality using Django Channels.
+- **Feedback:** student feedback functionality.
+- **Payment integration:** optional Razorpay checkout support; payment testing requires Razorpay test credentials and configuration.
 
-Quick start:
+## Technology stack
 
-1. Extract the repository and open the folder containing `manage.py` in VS Code.
-2. Run `setup_windows.bat` once.
-3. Start the app with `run_windows.bat`.
-4. Open http://127.0.0.1:8000/.
+| Area | Technologies |
+|---|---|
+| Backend | Python, Django |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite by default; optional MySQL |
+| Real-time features | Django Channels, Daphne |
+| Payment integration | Razorpay (optional/test configuration) |
+| Local development | Visual Studio Code, Windows |
+| Optional database environment | XAMPP MySQL |
 
-The setup script explicitly uses Python 3.15; it does not silently create the virtual environment with another Python version.
+## Application setup
+
+### Requirements
+
+- Windows 10/11 (64-bit)
+- Python 3.15.x (64-bit)
+- Visual Studio Code and the Microsoft Python extension
+- Git (optional, for cloning the repository)
+
+The project pins its dependencies in [requirements.txt](requirements.txt). Django 6.1.3 is the configured baseline in that file; Django 6.1.3 added Python 3.15 compatibility. Check and update pinned dependencies to the latest supported patch releases before using the project in a public deployment.
+
+### Run locally in VS Code (without Docker)
+
+1. Clone or download this repository.
+2. Open the project folder containing `manage.py` in Visual Studio Code.
+3. Install Python 3.15.x and enable the Python Launcher.
+4. Run `setup_windows.bat` from the VS Code terminal.
+5. Start the application with `run_windows.bat`.
+6. Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+
+For manual installation, troubleshooting and runtime checks, follow **[README_VSCODE.md](README_VSCODE.md)**.
+
+### Database configuration
+
+- **SQLite:** the default local database; no separate database server is needed.
+- **XAMPP MySQL:** an optional alternative. Start MySQL from the XAMPP Control Panel, create the `online_learning_platform` database, configure the `MYSQL_*` values in `.env`, and run migrations. Follow **[XAMPP_MYSQL_SETUP.md](XAMPP_MYSQL_SETUP.md)**.
+
+XAMPP Apache is not required. Django runs the web application.
 
 ## Verification
 
-Run these commands from the project root after activating the virtual environment:
+After installing dependencies and activating the virtual environment, run these commands from the project directory:
 
 ```powershell
 python --version
@@ -43,25 +73,25 @@ python manage.py migrate --check
 python manage.py test
 ```
 
-For the full local workflow, also use `test-vscode-windows.bat` and follow the manual feature checks in [README_VSCODE.md](README_VSCODE.md).
+You can also run `test-vscode-windows.bat` and follow the manual feature checks in [README_VSCODE.md](README_VSCODE.md).
 
-## Database options
+These are verification instructions, not a claim that every environment or feature has already passed a runtime test. Third-party package compatibility and optional integrations should be tested on the target machine.
 
-- **SQLite:** default for local development; no separate database server is required.
-- **XAMPP MySQL:** start MySQL in XAMPP, create the `online_learning_platform` database in phpMyAdmin, configure the `DB_ENGINE` and `MYSQL_*` values in `.env`, then run Django migrations. Follow [XAMPP_MYSQL_SETUP.md](XAMPP_MYSQL_SETUP.md). XAMPP Apache is not required; Django serves the application.
+## Configuration and deployment notes
 
-## Important notes
+- Copy `.env.example` to `.env` and keep secrets and credentials out of version control.
+- Razorpay checkout requires test credentials and remains unavailable until configured.
+- The default in-memory Channels layer and SQLite configuration are intended for local, single-process development.
+- Email uses the console backend unless SMTP is configured.
+- Before public hosting, configure production settings, `DEBUG=False`, a private `SECRET_KEY`, valid `ALLOWED_HOSTS`, HTTPS, a persistent database, Redis where required, SMTP and media storage.
+- Review and rotate any credentials that may have been present in earlier project archives.
 
-- Django 6.1.3 is the version identified in the setup guide for Python 3.15 compatibility. Third-party packages must still be installed and tested in the target environment.
-- Channels' in-memory layer and SQLite defaults are intended for local, single-process development.
-- Email uses the console backend until SMTP is configured.
-- Payment testing requires Razorpay test credentials.
-- Do not commit `.env`, database files, uploaded media, or credentials.
-- Local setup is not equivalent to production deployment. Before public hosting, configure production settings, HTTPS, a persistent database, Redis, SMTP and media storage; rotate any credentials that existed in an earlier project archive.
+## Repository guides
 
-## Internship project
+- [VS Code / Windows setup and runtime checks](README_VSCODE.md)
+- [XAMPP MySQL configuration](XAMPP_MYSQL_SETUP.md)
+- [Python dependencies](requirements.txt)
 
-**Web Development Intern — Smart Nuts and Bolts (SNB)**  
-Remote · Tirupati, Andhra Pradesh · June 2023 – July 2023
+---
 
-This repository documents the online learning platform developed during the internship.
+*Project work completed in the context of the Smart Nuts and Bolts (SNB) Web Development Internship, June–July 2023.*
