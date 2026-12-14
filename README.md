@@ -1,10 +1,13 @@
 # Online Learning Platform
 
+[![Django checks](https://github.com/Deydebjit8/Internship-Platform/actions/workflows/django-checks.yml/badge.svg)](https://github.com/Deydebjit8/Internship-Platform/actions/workflows/django-checks.yml)
+
 A Django-based online learning platform built as part of a **Web Development Internship at Smart Nuts and Bolts (SNB)**. The project brings together student account management, course discovery and enrolment, recorded learning content, live-class/chat components, and feedback functionality in one web application.
 
 > **Internship:** Web Development Intern — Smart Nuts and Bolts (SNB)  
 > **Period:** June 2023 – July 2023  
-> **Work arrangement:** Remote · Tirupati, Andhra Pradesh
+> **Work arrangement:** Remote · Tirupati, Andhra Pradesh  
+> **Author:** Debjit Dey
 
 ## Project overview
 
@@ -21,6 +24,10 @@ This repository is an internship project and learning implementation. Its local 
 - **Feedback:** student feedback functionality.
 - **Payment integration:** optional Razorpay checkout support; payment testing requires Razorpay test credentials and configuration.
 
+## Database design
+
+![Entity-relationship diagram of the platform's database](erd.png)
+
 ## Technology stack
 
 | Area | Technologies |
@@ -30,7 +37,7 @@ This repository is an internship project and learning implementation. Its local 
 | Database | SQLite by default; optional MySQL |
 | Real-time features | Django Channels, Daphne |
 | Payment integration | Razorpay (optional/test configuration) |
-| Local development | Visual Studio Code, Windows |
+| Local development | Windows with Visual Studio Code, or macOS/Linux/Docker (see below) |
 | Optional database environment | XAMPP MySQL |
 
 ## Application setup
@@ -54,6 +61,29 @@ The project pins its dependencies in [requirements.txt](requirements.txt). Djang
 6. Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 
 For manual installation, troubleshooting and runtime checks, follow **[README_VSCODE.md](README_VSCODE.md)**.
+
+### Run on macOS or Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # set SECRET_KEY and ALLOWED_HOSTS
+python manage.py migrate --run-syncdb --noinput
+python manage.py runserver    # http://127.0.0.1:8000/
+```
+
+For a production-style run of the live-class and chat features, use the ASGI server: `daphne -b 127.0.0.1 -p 8000 myproject.asgi:application`. The Linux audio packages used by the Docker image (`portaudio`, `ffmpeg`) are only needed for the optional media features in `requirements-media-optional.txt`.
+
+### Run with Docker (any platform)
+
+```bash
+cp .env.example .env          # set SECRET_KEY and ALLOWED_HOSTS
+docker compose up --build -d
+curl -f http://localhost:8000/health/
+```
+
+This starts the web container (Daphne) and Redis. See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the validation steps and what has and has not been tested.
 
 ### Database configuration
 
@@ -90,6 +120,7 @@ These are verification instructions, not a claim that every environment or featu
 
 - [VS Code / Windows setup and runtime checks](README_VSCODE.md)
 - [XAMPP MySQL configuration](XAMPP_MYSQL_SETUP.md)
+- [Deployment and runtime validation](DEPLOYMENT.md)
 - [Python dependencies](requirements.txt)
 
 ---
